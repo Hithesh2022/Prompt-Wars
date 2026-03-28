@@ -1,0 +1,34 @@
+# Keep Cloud Build uploads small and stable on Windows.
+
+# VCS
+.git
+.gitignore
+
+# Node artifacts
+**/node_modules
+**/.next
+**/out
+**/dist
+**/build
+**/.turbo
+
+# Logs and caches
+**/*.log
+**/.cache
+
+# Local env files
+**/.env
+**/.env.*
+
+# IDE and OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Python artifacts (if present)
+**/__pycache__
+**/*.pyc
+
+# Coverage
+**/coverage

@@ -3,6 +3,7 @@ substitutions:
   _REGION: us-central1
   _REPOSITORY: truthshield
   _IMAGE: truthshield-web
+  _IMAGE_TAG: latest
   _GEMINI_MODEL: gemini-2.5-flash
 
 steps:
@@ -11,13 +12,13 @@ steps:
     args:
       - "build"
       - "-t"
-      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_IMAGE}:$SHORT_SHA"
+      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_IMAGE}:${_IMAGE_TAG}"
       - "apps/web"
 
   - name: "gcr.io/cloud-builders/docker"
     args:
       - "push"
-      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_IMAGE}:$SHORT_SHA"
+      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_IMAGE}:${_IMAGE_TAG}"
 
   # Deploy image to Cloud Run with Secret Manager-backed API key
   - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
@@ -27,7 +28,7 @@ steps:
       - "deploy"
       - "${_SERVICE_NAME}"
       - "--image"
-      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_IMAGE}:$SHORT_SHA"
+      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_IMAGE}:${_IMAGE_TAG}"
       - "--region"
       - "${_REGION}"
       - "--platform"
@@ -39,4 +40,4 @@ steps:
       - "GEMINI_API_KEY=GEMINI_API_KEY:latest"
 
 images:
-  - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_IMAGE}:$SHORT_SHA"
+  - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_IMAGE}:${_IMAGE_TAG}"
